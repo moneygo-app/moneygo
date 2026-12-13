@@ -761,14 +761,14 @@
       USERS: "moneygo_users_v1",
       SESSION: "moneygo_session_v1",
       CONFIG: "moneygo_config_v1",
-      ROTATION: "moneygo_rotation_v1"
+      ROTATION: "moneygo_rotation_v2"
     };
 
     const CATEGORY_META = {
       check_in: { label: "📅 Daily Check-In" },
       daily_ad: { label: "📺 Daily Ads" },
-      survey: { label: "📝 Surveys" },
-      task: { label: "⚡ Tasks" },
+      survey: { label: "📝 Surveys & Polls" },
+      task: { label: "⚡ Tasks & Offers" },
       game: { label: "🎮 Games" },
       referral_bonus: { label: "🎁 Referral & Signup" },
       payout: { label: "💳 Wallet / Payout" },
@@ -786,19 +786,25 @@
       "Don't stop at obstacles — learn, adapt, and keep going."
     ];
 
+    /* Surveys & Polls Pool — includes BitLabs & CPX Research + Polls/Surveys */
     const SURVEY_POOL = [
-      { id: "surv_1", title: "Shopping & Brand Poll", sub: "Answer 2 quick questions to complete", coins: 20, q1: "How often do you shop online?", o1: ["Weekly", "Monthly", "Occasionally"], q2: "What matters most when buying?", o2: ["Price & Offers", "Quality & Reviews", "Fast Delivery"] },
-      { id: "surv_2", title: "Mobile & App Usage Survey", sub: "Share your daily app preferences", coins: 30, q1: "Which category do you open most on your phone?", o1: ["Messaging & Social", "Games & Entertainment", "Utilities & Learning"], q2: "Preferred screen mode?", o2: ["Dark Mode", "Light Mode", "Auto"] },
-      { id: "surv_3", title: "Weekend Entertainment Survey", sub: "Short opinion survey on games & media", coins: 40, q1: "How do you usually unwind on weekends?", o1: ["Mini Games & Puzzles", "Videos & Shows", "Outdoor / Sports"], q2: "Ideal quick session length?", o2: ["5–10 mins", "15–30 mins", "30+ mins"] },
-      { id: "surv_4", title: "Digital Payments & Offers Poll", sub: "Quick feedback on cashbacks & rewards", coins: 20, q1: "Which reward format do you prefer?", o1: ["Instant UPI / Cashback", "Gift Vouchers", "Gaming Credits"], q2: "Do you check reward rules before redeeming?", o2: ["Always", "Sometimes", "Rarely"] },
-      { id: "surv_5", title: "Daily Routine & Productivity Survey", sub: "2 quick questions on daily habits", coins: 30, q1: "When is your most active time of day?", o1: ["Morning", "Afternoon", "Evening / Night"], q2: "How do you track daily goals?", o2: ["Phone Notes / Apps", "Mental Checklist", "Written Diary"] },
-      { id: "surv_6", title: "Content & Short Video Poll", sub: "Share what content keeps you engaged", coins: 40, q1: "What type of short content do you watch most?", o1: ["Tech & Tips", "Entertainment & Drama", "Sports & News"], q2: "Preferred video length?", o2: ["Under 1 min", "1–5 mins", "5+ mins"] },
-      { id: "surv_7", title: "Travel & Commute Habits Poll", sub: "Quick survey on daily travel & trips", coins: 30, q1: "How do you usually travel short distances?", o1: ["Bike / Scooter / Car", "Public Bus / Train", "Walking / Cycle"], q2: "What helps most during travel?", o2: ["Music / Podcasts", "Maps & Live Traffic", "Quick Games"] },
-      { id: "surv_8", title: "Food Delivery & Dining Survey", sub: "Share your food ordering preferences", coins: 30, q1: "How often do you order food or dine out?", o1: ["Once a week", "2–3 times a month", "Rarely"], q2: "What influences your choice most?", o2: ["Combo Discounts", "Taste & Ratings", "Delivery Speed"] },
-      { id: "surv_9", title: "Learning & Skill Building Poll", sub: "Quick feedback on online learning", coins: 40, q1: "How do you prefer learning new skills?", o1: ["Short Video Tutorials", "Hands-on Practice", "Quick Guides & Articles"], q2: "Best time to learn something new?", o2: ["Early Morning", "Evening", "Weekends"] }
+      { id: "surv_bitlabs", provider: "bitlabs", title: "BitLabs Surveys", sub: "High-paying partner surveys • Open & claim", coins: 40 },
+      { id: "surv_cpx", provider: "cpx", title: "CPX Research Surveys", sub: "Global opinion surveys & polls • Open & claim", coins: 40 },
+      { id: "surv_1", title: "Shopping & Brand Poll", sub: "Quick 2-question poll — replaced after completion", coins: 20, q1: "How often do you shop online?", o1: ["Weekly", "Monthly", "Occasionally"], q2: "What matters most when buying?", o2: ["Price & Offers", "Quality & Reviews", "Fast Delivery"] },
+      { id: "surv_2", title: "Mobile & App Usage Survey", sub: "Quick 2-question survey — replaced after completion", coins: 30, q1: "Which category do you open most on your phone?", o1: ["Messaging & Social", "Games & Entertainment", "Utilities & Learning"], q2: "Preferred screen mode?", o2: ["Dark Mode", "Light Mode", "Auto"] },
+      { id: "surv_3", title: "Weekend Entertainment Poll", sub: "Quick 2-question poll — replaced after completion", coins: 40, q1: "How do you usually unwind on weekends?", o1: ["Mini Games & Puzzles", "Videos & Shows", "Outdoor / Sports"], q2: "Ideal quick session length?", o2: ["5–10 mins", "15–30 mins", "30+ mins"] },
+      { id: "surv_4", title: "Digital Payments & Offers Poll", sub: "Quick 2-question poll — replaced after completion", coins: 20, q1: "Which reward format do you prefer?", o1: ["Instant UPI / Cashback", "Gift Vouchers", "Gaming Credits"], q2: "Do you check reward rules before redeeming?", o2: ["Always", "Sometimes", "Rarely"] },
+      { id: "surv_5", title: "Daily Routine & Productivity Survey", sub: "Quick 2-question survey — replaced after completion", coins: 30, q1: "When is your most active time of day?", o1: ["Morning", "Afternoon", "Evening / Night"], q2: "How do you track daily goals?", o2: ["Phone Notes / Apps", "Mental Checklist", "Written Diary"] },
+      { id: "surv_6", title: "Content & Short Video Poll", sub: "Quick 2-question poll — replaced after completion", coins: 40, q1: "What type of short content do you watch most?", o1: ["Tech & Tips", "Entertainment & Drama", "Sports & News"], q2: "Preferred video length?", o2: ["Under 1 min", "1–5 mins", "5+ mins"] },
+      { id: "surv_7", title: "Travel & Commute Habits Poll", sub: "Quick 2-question poll — replaced after completion", coins: 30, q1: "How do you usually travel short distances?", o1: ["Bike / Scooter / Car", "Public Bus / Train", "Walking / Cycle"], q2: "What helps most during travel?", o2: ["Music / Podcasts", "Maps & Live Traffic", "Quick Games"] },
+      { id: "surv_8", title: "Food Delivery & Dining Survey", sub: "Quick 2-question poll — replaced after completion", coins: 30, q1: "How often do you order food or dine out?", o1: ["Once a week", "2–3 times a month", "Rarely"], q2: "What influences your choice most?", o2: ["Combo Discounts", "Taste & Ratings", "Delivery Speed"] },
+      { id: "surv_9", title: "Learning & Skill Building Poll", sub: "Quick 2-question poll — replaced after completion", coins: 40, q1: "How do you prefer learning new skills?", o1: ["Short Video Tutorials", "Hands-on Practice", "Quick Guides & Articles"], q2: "Best time to learn something new?", o2: ["Early Morning", "Evening", "Weekends"] }
     ];
 
+    /* Tasks & Offers Pool — includes BitLabs Offers & CPX Offers + Captcha & Micro Tasks */
     const TASK_POOL = [
+      { id: "task_bitlabs_offer", provider: "bitlabs", title: "BitLabs Partner Offer", sub: "Explore BitLabs offers & surveys • Open & claim", coins: 30 },
+      { id: "task_cpx_offer", provider: "cpx", title: "CPX Partner Offerwall", sub: "Explore CPX offerwall tasks • Open & claim", coins: 30 },
       { id: "captcha_task_1", isCaptchaTask: true, title: "Captcha Verification Task", sub: "Solve captcha real → Watch ad → Claim coins", coins: 30 },
       { id: "task_1", title: "Explore App Features", sub: "Check Wallet & History tabs and confirm", coins: 30, confirmText: "I checked the Wallet & History sections and reviewed my balance." },
       { id: "task_2", title: "Share Referral Code", sub: "Copy or share your invite code and confirm", coins: 30, confirmText: "I copied or shared my referral code with friends." },
@@ -854,8 +860,8 @@
       const titleLower = String((item && (item.title || item.reason)) || "").toLowerCase();
       if (titleLower.includes("check-in")) return "check_in";
       if (titleLower.includes("ad")) return "daily_ad";
-      if (titleLower.includes("survey")) return "survey";
-      if (titleLower.includes("task")) return "task";
+      if (titleLower.includes("survey") || titleLower.includes("poll") || titleLower.includes("bitlabs") || titleLower.includes("cpx")) return "survey";
+      if (titleLower.includes("task") || titleLower.includes("offer")) return "task";
       if (titleLower.includes("game")) return "game";
       if (titleLower.includes("refer") || titleLower.includes("signup")) return "referral_bonus";
       if (titleLower.includes("payout")) return "payout";
@@ -891,6 +897,11 @@
       }).join("");
     }
 
+    /* Continuous ActivityRotator:
+       1. Completed items in the current cycle are replaced in-place by remaining items.
+       2. Once all items in a pool are completed in a cycle, it automatically starts a new cycle (round + 1)
+          so the section NEVER goes inactive or shows a dead end.
+       3. Each cycle generates a fresh unique txRef so rewards in a new round aren't falsely blocked as duplicates. */
     const ActivityRotator = {
       slotDurationMs: 1000 * 60 * 30,
       getState() {
@@ -898,36 +909,73 @@
           const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.ROTATION)) || {};
           return {
             manualShift: Number(s.manualShift) || 0,
-            completedShift: Number(s.completedShift) || 0,
-            completedIds: Array.isArray(s.completedIds) ? s.completedIds : []
+            round: Number(s.round) || 1,
+            completedInRound: Array.isArray(s.completedInRound) ? s.completedInRound : []
           };
         } catch {
-          return { manualShift: 0, completedShift: 0, completedIds: [] };
+          return { manualShift: 0, round: 1, completedInRound: [] };
         }
       },
       saveState(next) { localStorage.setItem(STORAGE_KEYS.ROTATION, JSON.stringify(next)); },
+      getCurrentRound() { return this.getState().round; },
+      isCompletedInCurrentRound(itemId) {
+        return this.getState().completedInRound.includes(itemId);
+      },
       getTimeSlotIndex() { return Math.floor(Date.now() / this.slotDurationMs); },
       pickRotatingSlice(pool, categoryKey, count = 3) {
         if (!Array.isArray(pool) || pool.length === 0) return [];
         const st = this.getState();
-        const catBonus = categoryKey === "survey" ? 1 : (categoryKey === "task" ? 2 : 3);
-        const totalOffset = this.getTimeSlotIndex() + st.manualShift + st.completedShift + catBonus;
-        const start = Math.abs(totalOffset) % pool.length;
-        const result = [];
-        for (let i = 0; i < Math.min(count, pool.length); i++) result.push(pool[(start + i) % pool.length]);
-        if (categoryKey === "task" && !result.some(item => item.isCaptchaTask)) {
-          const captchaItem = pool.find(item => item.isCaptchaTask);
-          if (captchaItem) result[result.length - 1] = captchaItem;
+        let remaining = pool.filter(item => !st.completedInRound.includes(item.id));
+        if (remaining.length === 0) {
+          remaining = [...pool];
         }
-        return result;
+
+        const catBonus = categoryKey === "survey" ? 1 : (categoryKey === "task" ? 2 : 3);
+        const startOffset = Math.abs(this.getTimeSlotIndex() + st.manualShift + st.round + catBonus) % remaining.length;
+        const ordered = [];
+        for (let i = 0; i < remaining.length; i++) {
+          ordered.push(remaining[(startOffset + i) % remaining.length]);
+        }
+
+        const slice = ordered.slice(0, Math.min(count, ordered.length));
+
+        if (categoryKey === "task" && !slice.some(item => item.isCaptchaTask)) {
+          const captchaRemaining = remaining.find(item => item.isCaptchaTask);
+          if (captchaRemaining) {
+            if (slice.length < count) {
+              slice.push(captchaRemaining);
+            } else {
+              slice[slice.length - 1] = captchaRemaining;
+            }
+          }
+        }
+        return slice;
       },
       getActiveSurveys() { return this.pickRotatingSlice(SURVEY_POOL, "survey", 3); },
       getActiveTasks() { return this.pickRotatingSlice(TASK_POOL, "task", 3); },
       getActiveGames() { return this.pickRotatingSlice(GAME_POOL, "game", 3); },
       onItemCompleted(itemId) {
         const st = this.getState();
-        const nextIds = st.completedIds.includes(itemId) ? st.completedIds : [...st.completedIds, itemId];
-        this.saveState({ ...st, completedShift: st.completedShift + 1, completedIds: nextIds });
+        const nextCompleted = st.completedInRound.includes(itemId)
+          ? st.completedInRound
+          : [...st.completedInRound, itemId];
+
+        const allPools = [...SURVEY_POOL, ...TASK_POOL, ...GAME_POOL];
+        const allIds = allPools.map(x => x.id);
+        const allDone = allIds.every(id => nextCompleted.includes(id));
+
+        if (allDone) {
+          this.saveState({
+            ...st,
+            round: st.round + 1,
+            completedInRound: []
+          });
+        } else {
+          this.saveState({
+            ...st,
+            completedInRound: nextCompleted
+          });
+        }
       },
       rotateNow() {
         const st = this.getState();
@@ -957,7 +1005,7 @@
       }
     };
 
-    const ABOUT_US_HTML = `<h3>ℹ️ ABOUT US — MONEYGO</h3><h4>1. Our Mission & Vision</h4><p>MoneyGo is designed to make everyday digital engagement simple, transparent, and rewarding. We bring together short opinion surveys, quick in-app tasks, daily check-ins, advertisements, micro games, and friend referrals inside a clean mobile-first web experience.</p><h4>2. How Coins & Rewards Work</h4><p>Users earn promotional virtual coins by completing eligible activities across the Earn tab. Under current Platform rules, the reference conversion rate is <strong>100 Coins = ₹1.00</strong>.</p><h4>3. Daily Check-Ins, Ads & Rotating Activities</h4><p><strong>Daily Check-In:</strong> Eligible for up to <strong>7 days</strong> (+10 Coins per valid daily check-in, once per calendar day).<br/><strong>Daily Advertisements:</strong> Limited to a maximum of <strong>3 advertisements per day</strong> (+10 Coins per completed ad, up to +30 Coins daily).</p><h4>4. Payouts & 24-Hour Processing</h4><p>The minimum payout threshold is <strong>10,000 Coins (₹100.00)</strong>. Once submitted and verified, payout requests are processed with a target credit window of <strong>within 24 hours</strong>.</p><h4>5. Support & Contact Information</h4><p>Reach our support team anytime via email at <strong>${SUPPORT_EMAIL}</strong>.</p>`;
+    const ABOUT_US_HTML = `<h3>ℹ️ ABOUT US — MONEYGO</h3><h4>1. Our Mission & Vision</h4><p>MoneyGo is designed to make everyday digital engagement simple, transparent, and rewarding. We bring together short opinion surveys, BitLabs & CPX Research partners, polls, quick in-app tasks, daily check-ins, advertisements, micro games, and friend referrals inside a clean mobile-first web experience.</p><h4>2. How Coins & Rewards Work</h4><p>Users earn promotional virtual coins by completing eligible activities across the Earn tab. Under current Platform rules, the reference conversion rate is <strong>100 Coins = ₹1.00</strong>.</p><h4>3. Daily Check-Ins, Ads & Continuous Activities</h4><p><strong>Daily Check-In:</strong> Eligible for up to <strong>7 days</strong> (+10 Coins per valid daily check-in, once per calendar day).<br/><strong>Daily Advertisements:</strong> Limited to a maximum of <strong>3 advertisements per day</strong> (+10 Coins per completed ad, up to +30 Coins daily).<br/><strong>Surveys, Polls, Tasks & Games:</strong> Each completed item is replaced immediately, and once a cycle completes it automatically refreshes with new items without going inactive.</p><h4>4. Payouts & 24-Hour Processing</h4><p>The minimum payout threshold is <strong>10,000 Coins (₹100.00)</strong>. Once submitted and verified, payout requests are processed with a target credit window of <strong>within 24 hours</strong>.</p><h4>5. Support & Contact Information</h4><p>Reach our support team anytime via email at <strong>${SUPPORT_EMAIL}</strong>.</p>`;
     const TERMS_ONLY_HTML = `<h3>📜 TERMS AND CONDITIONS — MONEYGO</h3><h4>1. Acceptance of Terms & Eligibility</h4><p>By creating an account, signing in, accessing, or using MoneyGo, you agree to be bound by these Terms and Conditions and maintain only one genuine personal account.</p><h4>2. Virtual Coins & Conversion Rate</h4><p>Coins are virtual reward points with a reference conversion rate of <strong>100 Coins = ₹1.00</strong> and a minimum payout threshold of <strong>10,000 Coins (₹100.00)</strong>.</p><h4>3. Fair Play & Anti-Abuse</h4><p>Bots, scripts, emulators, self-referrals, or balance tampering are strictly prohibited and may result in account suspension.</p>`;
     const PRIVACY_ONLY_HTML = `<h3>🔒 PRIVACY POLICY — MONEYGO</h3><h4>1. Information We Collect</h4><p>We collect account details (name, mobile number, email, hashed password), wallet/ledger/payout records, and device fingerprint data for security and fraud prevention.</p><h4>2. Storage & Synchronization</h4><p>Data is stored in your browser's local storage and synchronized with Supabase tables (<code>wallets</code>, <code>coin_ledger</code>, <code>payout_requests</code>) when configured.</p>`;
 
@@ -984,13 +1032,13 @@
         checkInDesc: "Open the ad first, then claim <strong>+10 Coins/day</strong> for up to <strong>7 days</strong> only. Days claimed:",
         openCheckInAdBtn: "Open Check-In Ad", claimCheckInBtn: "Claim Daily Check-In (+10 Coins)",
         claimedTodayBtn: "Already Claimed Today", sevenDaysDoneBtn: "7-Day Check-In Completed (Max Reached)",
-        surveysTitle: "📝 Micro Surveys (Auto-Rotating)", surveysBadge: "Fresh Set",
-        surveysDesc: "Answer both questions to complete. Automatically rotates by time & after completion!",
-        tasksTitle: "⚡ Micro Tasks ", tasksBadge: "Fresh Set",
-        tasksDesc: "Complete the task action & confirmation. Rotates every 30 mins & after each completion!",
-        gamesTitle: "🎮 Gamezop Micro Games ", gamesBadge: "Play & Rotate",
-        gamesDesc: "Launch Gamezop, finish the timer, and claim. New games rotate in automatically!",
-        startSurveyBtn: "Start Survey", startTaskBtn: "Do Task", playGameBtn: "Play Game",
+        surveysTitle: "📝 Surveys & Polls (BitLabs • CPX • Polls)", surveysBadge: "Always Fresh",
+        surveysDesc: "Includes BitLabs, CPX Research & quick polls. Completed items are replaced immediately!",
+        tasksTitle: "⚡ Tasks & Offers (BitLabs • CPX • Tasks)", tasksBadge: "Always Fresh",
+        tasksDesc: "Partner offers, captcha & quick tasks. Completed items are replaced continuously!",
+        gamesTitle: "🎮 Gamezop Micro Games", gamesBadge: "Always Fresh",
+        gamesDesc: "Launch Gamezop, finish the timer, and claim. Completed games are replaced immediately!",
+        startSurveyBtn: "Start", startTaskBtn: "Open", playGameBtn: "Play",
         referEarnTitle: "🎁 Refer & Earn", rateBadge: "100 Coins = ₹1",
         referDesc: "Invite friends and earn coins with sustainable reward rules.",
         youGet150: "You get +150 Coins / User", youGet150Sub: "When a friend signs up with your code",
@@ -999,7 +1047,7 @@
         refRule1: "• Enter code while signing up with a new email.", refRule2: "• Self or same-device referral is not allowed.",
         waShare: "WhatsApp Share", shareInvite: "Share Invite",
         hourlyQuoteTitle: "💡 Hourly Motivation", nextQuote: "Next Quote", quoteAutoNote: "Automatically updates every hour",
-        offerwallTitle: "Offerwall Partners", offerwallDesc: "Launch partner surveys & app offers tracked with your user ID.",
+        offerwallTitle: "Offerwall Partners (BitLabs & CPX)", offerwallDesc: "Launch BitLabs & CPX Research tracked with your user ID.",
         availBal: "Available Balance", coinsUnit: "Coins", cashEq: "Cash Equivalent:",
         minPayoutRule: "• Min payout: <strong>10,000 Coins (₹100)</strong>", credit24hNote: "⏱️ Withdrawal amount credits within <strong>24 hours</strong>.",
         reqPayoutTitle: "Request Payout (Min ₹100)", payoutMethod: "Payout Method",
@@ -1039,13 +1087,13 @@
         checkInDesc: "ആദ്യം പരസ്യം തുറന്ന ശേഷം പരമാവധി <strong>7 ദിവസത്തേക്ക് മാത്രം</strong> ദിവസം <strong>+10 Coins</strong> ക്ലെയിം ചെയ്യാം. പൂർത്തിയായ ദിവസങ്ങൾ:",
         openCheckInAdBtn: "Open Check-In Ad", claimCheckInBtn: "Claim Daily Check-In (+10 Coins)",
         claimedTodayBtn: "Already Claimed Today", sevenDaysDoneBtn: "7-Day Check-In Completed (Max Reached)",
-        surveysTitle: "📝 Micro Surveys (ഓട്ടോമാറ്റിക്കായി മാറുന്നവ)", surveysBadge: "Auto-Rotate",
-        surveysDesc: "രണ്ട് ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകി പൂർത്തിയാക്കാം. ഓരോ സമയത്തും ഒന്ന് ചെയ്ത ശേഷവും പുതിയവ മാറി വരും!",
-        tasksTitle: "⚡ Micro Task ", tasksBadge: "Auto-Rotate",
-        tasksDesc: "ടാസ്ക് പൂർത്തിയാക്കി കൺഫേം ചെയ്യാം. ഓരോ 30 മിനിറ്റിലും ഒന്ന് ചെയ്ത ശേഷവും മാറി വരും!",
-        gamesTitle: "🎮 Gamezop Micro Games ", gamesBadge: "Play & Rotate",
-        gamesDesc: "ഗെയിം തുറന്ന് നിശ്ചിത സമയം കളിച്ച ശേഷം ക്ലെയിം ചെയ്യാം. പുതിയ ഗെയിമുകൾ മാറി വരും!",
-        startSurveyBtn: "Start Survey", startTaskBtn: "Do Task", playGameBtn: "Play Game",
+        surveysTitle: "📝 Surveys & Polls (BitLabs • CPX • Polls)", surveysBadge: "Always Fresh",
+        surveysDesc: "BitLabs, CPX Research, സർവേകൾ, പോളുകൾ എല്ലാം തുടർച്ചയായി മാറി വരും — ഒരിക്കലും ഇൻആക്റ്റീവ് ആവില്ല!",
+        tasksTitle: "⚡ Tasks & Offers (BitLabs • CPX • Tasks)", tasksBadge: "Always Fresh",
+        tasksDesc: "BitLabs, CPX ഓഫറുകളും ടാസ്കുകളും പൂർത്തിയാക്കുമ്പോൾ പുതിയത് റീപ്ലേസ് ആകും!",
+        gamesTitle: "🎮 Gamezop Micro Games", gamesBadge: "Always Fresh",
+        gamesDesc: "ഗെയിം തുറന്ന് കളിച്ച ശേഷം ക്ലെയിം ചെയ്യാം. കഴിഞ്ഞാൽ പുതിയ ഗെയിം റീപ്ലേസ് ആകും!",
+        startSurveyBtn: "Start", startTaskBtn: "Open", playGameBtn: "Play",
         referEarnTitle: "🎁 Refer & Earn", rateBadge: "100 Coins = ₹1",
         referDesc: "കൂട്ടുകാരെ ക്ഷണിച്ച് കോയിൻ നേടാം — സുസ്ഥിരമായ റിവാർഡ് നിയമങ്ങൾ പ്രകാരം ബോണസ് നൽകുന്നു.",
         youGet150: "നിങ്ങൾക്ക് +150 Coins / User", youGet150Sub: "കൂട്ടുകാരൻ നിങ്ങളുടെ കോഡ് വച്ച് ചേരുമ്പോൾ",
@@ -1054,7 +1102,7 @@
         refRule1: "• പുതിയ ഇമെയിലിൽ സൈൻ അപ്പ് ചെയ്യുമ്പോൾ കോഡ് നൽകുക.", refRule2: "• ഒരേ ഡിവൈസിൽ തന്നെ സെൽഫ് റെഫറൽ അനുവദനീയമല്ല.",
         waShare: "WhatsApp Share", shareInvite: "Share Invite",
         hourlyQuoteTitle: "💡 Hourly Motivation", nextQuote: "Next Quote", quoteAutoNote: "Automatically updates every hour",
-        offerwallTitle: "Offerwall Partners", offerwallDesc: "Launch partner surveys & app offers tracked with your user ID.",
+        offerwallTitle: "Offerwall Partners (BitLabs & CPX)", offerwallDesc: "BitLabs & CPX Research എന്നിവ നിങ്ങളുടെ User ID വഴി തുറക്കാം.",
         availBal: "Available Balance", coinsUnit: "Coins", cashEq: "Cash Equivalent:",
         minPayoutRule: "• Min payout: <strong>10,000 Coins (₹100)</strong>", credit24hNote: "⏱️ Withdrawal amount credits within <strong>24 hours</strong>.",
         reqPayoutTitle: "Request Payout (Min ₹100)", payoutMethod: "Payout Method",
@@ -1115,6 +1163,11 @@
         const item = SURVEY_POOL.find(x => x.id === id);
         if (!item) return;
         this.clearTimer();
+        if (item.provider) {
+          this.session = { kind: "partner_offer", item, opened: false };
+          this.renderModal();
+          return;
+        }
         this.session = { kind: "survey", item, ans1: null, ans2: null };
         this.renderModal();
       },
@@ -1122,12 +1175,28 @@
         const item = TASK_POOL.find(x => x.id === id);
         if (!item) return;
         this.clearTimer();
+        if (item.provider) {
+          this.session = { kind: "partner_offer", item, opened: false };
+          this.renderModal();
+          return;
+        }
         if (item.isCaptchaTask) {
           this.session = { kind: "captcha_task", item, captchaCode: generateCaptchaCode(), inputVal: "", captchaSolved: false, adOpened: false };
           this.renderModal();
           return;
         }
         this.session = { kind: "task", item, checked: false };
+        this.renderModal();
+      },
+      launchPartnerOffer() {
+        if (!this.session || this.session.kind !== "partner_offer") return;
+        const user = MoneyGoEngine.getSessionUser();
+        if (!user) return showToast("Login required", true);
+        const url = sanitizeExternalUrl(BackendBridge.buildOfferwallUrl(this.session.item.provider, user));
+        if (!url) return showToast("Invalid offerwall URL", true);
+        window.open(url, "_blank", "noopener,noreferrer");
+        this.session.opened = true;
+        showToast("Partner offerwall opened! Tap Claim Coins after completing.");
         this.renderModal();
       },
       refreshTaskCaptcha() {
@@ -1197,6 +1266,10 @@
       async completeCurrent(btnEl) {
         if (!this.session) return;
         const s = this.session;
+        const completedId = s.item.id;
+        const roundNum = ActivityRotator.getCurrentRound();
+
+        if (s.kind === "partner_offer" && !s.opened) return showToast("Open the partner survey/offer first", true);
         if (s.kind === "survey" && (s.ans1 === null || s.ans2 === null)) return showToast("Answer both questions first to complete the survey", true);
         if (s.kind === "task" && !s.checked) return showToast("Tick the confirmation box after completing the task", true);
         if (s.kind === "captcha_task") {
@@ -1207,10 +1280,13 @@
           if (!s.launched) return showToast("Launch the game first to start playing", true);
           if (s.remainingSec > 0) return showToast(`Keep playing for ${s.remainingSec}s more to complete`, true);
         }
+
         if (btnEl) btnEl.disabled = true;
-        const completedId = s.item.id;
-        const uniqueRunRef = `RUN_${completedId}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-        const titleLabel = s.kind === "captcha_task" ? `${s.item.title} (Captcha + Ad Verified)` : `${s.item.title} (Completed)`;
+        const uniqueRunRef = `ROUND_${roundNum}_${completedId}_${Date.now().toString(36)}`;
+        const titleLabel = s.kind === "captcha_task"
+          ? `${s.item.title} (Captcha + Ad Verified)`
+          : (s.kind === "partner_offer" ? `${s.item.title} (Partner Offer)` : `${s.item.title} (Completed)`);
+
         const res = await MoneyGoEngine.creditCoins(titleLabel, s.item.coins, uniqueRunRef);
         if (!res.ok) {
           showToast(res.error, true);
@@ -1219,7 +1295,7 @@
         }
         ActivityRotator.onItemCompleted(completedId);
         this.close();
-        showToast(`Completed! +${s.item.coins} Coins added • Fresh set loaded!`);
+        showToast(`Completed! +${s.item.coins} Coins added • പുതിയ ഐറ്റം റീപ്ലേസ് ആയി!`);
         safeRenderApp();
       },
       clearTimer() { if (this.timerId) { clearInterval(this.timerId); this.timerId = null; } },
@@ -1243,6 +1319,11 @@
         if (s.kind === "privacy" || s.kind === "terms") {
           const isPriv = s.kind === "privacy";
           card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div class="card-title" style="margin:0;">${isPriv ? "🔒 Privacy Policy" : "📜 Terms & Conditions"}</div><span class="badge">MoneyGo</span></div><div class="terms-scroll">${isPriv ? PRIVACY_ONLY_HTML : TERMS_ONLY_HTML}</div><div style="display:grid;grid-template-columns:${s.acceptCheckboxId ? "1fr 1fr" : "1fr"};gap:8px;">${s.acceptCheckboxId ? `<button type="button" class="btn btn-secondary" onclick="ActivityRunner.close()">Close</button><button type="button" class="btn btn-primary" onclick="ActivityRunner.acceptAndClosePolicy()">Tick & Agree</button>` : `<button type="button" class="btn btn-primary" onclick="ActivityRunner.close()">Close</button>`}</div>`;
+          return;
+        }
+        if (s.kind === "partner_offer") {
+          const provLabel = s.item.provider === "bitlabs" ? "BitLabs" : "CPX Research";
+          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div class="card-title" style="margin:0;">${escapeAttr(s.item.title)}</div><span class="badge">+${s.item.coins} Coins</span></div><p class="muted" style="margin-bottom:12px;">${escapeAttr(s.item.sub)}</p><button type="button" class="btn btn-secondary" style="margin-bottom:12px;" onclick="ActivityRunner.launchPartnerOffer()">${s.opened ? `Open ${provLabel} Again` : `Open ${provLabel}`}</button><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button type="button" class="btn btn-secondary" onclick="ActivityRunner.close()">Cancel</button><button type="button" class="btn btn-primary" ${s.opened ? "" : "disabled"} onclick="ActivityRunner.completeCurrent(this)">Claim +${s.item.coins}</button></div>`;
           return;
         }
         if (s.kind === "captcha_task") {
@@ -1362,8 +1443,8 @@
         const titleLower = String(title || "").toLowerCase();
         if (titleLower.includes("check-in")) return "check_in";
         if (titleLower.includes("ad")) return "daily_ad";
-        if (titleLower.includes("survey")) return "survey";
-        if (titleLower.includes("task")) return "task";
+        if (titleLower.includes("survey") || titleLower.includes("poll") || titleLower.includes("bitlabs") || titleLower.includes("cpx")) return "survey";
+        if (titleLower.includes("task") || titleLower.includes("offer")) return "task";
         if (titleLower.includes("game")) return "game";
         if (titleLower.includes("refer") || titleLower.includes("signup")) return "referral_bonus";
         if (titleLower.includes("payout")) return "payout";
@@ -1842,17 +1923,20 @@
         const user = this.getSessionUser();
         if (!user) return { ok: false, error: "Please sign in first." };
         const ref = txRef || ("TX_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6));
-        if (user.ledger.some(item => item.txRef === ref)) return { ok: false, error: "Duplicate transaction blocked." };
+        const scopedRef = `${user.uid}_${ref}`;
+        if (user.ledger.some(item => item.txRef === ref || item.txRef === scopedRef)) {
+          return { ok: false, error: "Duplicate transaction blocked — already claimed!" };
+        }
         const amt = Number(coins);
         if (!Number.isFinite(amt) || amt <= 0 || amt > 5000) return { ok: false, error: "Invalid coin amount." };
 
         await BackendBridge.callCreditRewardEdgeFunction({
-          user_id: user.uid, email: user.email, coins: amt, reason: title, tx_ref: ref, device_fp: user.deviceFp || ""
+          user_id: user.uid, email: user.email, coins: amt, reason: title, tx_ref: scopedRef, device_fp: user.deviceFp || ""
         });
 
         user.coins += amt;
-        const seal = await SecurityShield.sealLedger(user.uid, amt, ref);
-        const entry = { txRef: ref, title, coins: amt, type: "credit", seal, time: new Date().toLocaleString() };
+        const seal = await SecurityShield.sealLedger(user.uid, amt, scopedRef);
+        const entry = { txRef: scopedRef, title, coins: amt, type: "credit", seal, time: new Date().toLocaleString() };
         user.ledger.unshift(entry);
         this.updateUser(user);
         await BackendBridge.syncWalletToSupabase(user);
@@ -2031,7 +2115,7 @@
 
     function handleRotateActivities() {
       ActivityRotator.rotateNow();
-      showToast("New set of Surveys, Tasks & Games loaded!");
+      showToast("പുതിയ ഐറ്റങ്ങളിലേക്ക് മാറ്റിയിട്ടുണ്ട്!");
       safeRenderApp();
     }
 
@@ -2215,9 +2299,13 @@
       const checkInMaxed = daysClaimed >= 7;
       const quoteText = getHourlyQuote(MoneyGoEngine.quoteOffset);
 
-      const surveysHtml = ActivityRotator.getActiveSurveys().map(s => `<div class="task-item"><div><div style="font-weight:700;font-size:13px;">${escapeAttr(s.title)}</div><div class="muted">${escapeAttr(s.sub)} • <strong>+${s.coins} Coins</strong></div></div><button type="button" class="btn btn-primary btn-sm" onclick="ActivityRunner.openSurvey('${s.id}')">${t("startSurveyBtn")} +${s.coins}</button></div>`).join("");
-      const tasksHtml = ActivityRotator.getActiveTasks().map(tk => `<div class="task-item"><div><div style="font-weight:700;font-size:13px;">${escapeAttr(tk.title)}</div><div class="muted">${escapeAttr(tk.sub)} • <strong>+${tk.coins} Coins</strong></div></div><button type="button" class="btn btn-primary btn-sm" onclick="ActivityRunner.openTask('${tk.id}')">${t("startTaskBtn")} +${tk.coins}</button></div>`).join("");
-      const gamesHtml = ActivityRotator.getActiveGames().map(gm => `<div class="task-item"><div><div style="font-weight:700;font-size:13px;">${escapeAttr(gm.title)}</div><div class="muted">${escapeAttr(gm.sub)} • <strong>+${gm.coins} Coins</strong></div></div><button type="button" class="btn btn-primary btn-sm" onclick="ActivityRunner.openGame('${gm.id}')">${t("playGameBtn")} +${gm.coins}</button></div>`).join("");
+      const activeSurveys = ActivityRotator.getActiveSurveys();
+      const activeTasks = ActivityRotator.getActiveTasks();
+      const activeGames = ActivityRotator.getActiveGames();
+
+      const surveysHtml = activeSurveys.map(s => `<div class="task-item"><div><div style="font-weight:700;font-size:13px;">${escapeAttr(s.title)}</div><div class="muted">${escapeAttr(s.sub)} • <strong>+${s.coins} Coins</strong></div></div><button type="button" class="btn btn-primary btn-sm" onclick="ActivityRunner.openSurvey('${s.id}')">${t("startSurveyBtn")} +${s.coins}</button></div>`).join("");
+      const tasksHtml = activeTasks.map(tk => `<div class="task-item"><div><div style="font-weight:700;font-size:13px;">${escapeAttr(tk.title)}</div><div class="muted">${escapeAttr(tk.sub)} • <strong>+${tk.coins} Coins</strong></div></div><button type="button" class="btn btn-primary btn-sm" onclick="ActivityRunner.openTask('${tk.id}')">${t("startTaskBtn")} +${tk.coins}</button></div>`).join("");
+      const gamesHtml = activeGames.map(gm => `<div class="task-item"><div><div style="font-weight:700;font-size:13px;">${escapeAttr(gm.title)}</div><div class="muted">${escapeAttr(gm.sub)} • <strong>+${gm.coins} Coins</strong></div></div><button type="button" class="btn btn-primary btn-sm" onclick="ActivityRunner.openGame('${gm.id}')">${t("playGameBtn")} +${gm.coins}</button></div>`).join("");
 
       const checkInActionHtml = checkInMaxed
         ? `<button type="button" class="btn btn-primary" disabled>${t("sevenDaysDoneBtn")}</button>`
@@ -2252,7 +2340,7 @@
           <div class="share-actions"><button type="button" class="btn btn-primary" onclick="shareOnWhatsApp('${escapeAttr(user.myRef)}')">${t("waShare")}</button><button type="button" class="btn btn-secondary" onclick="shareInvite('${escapeAttr(user.myRef)}')">${t("shareInvite")}</button></div>
         </div>
         <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">${t("hourlyQuoteTitle")}</div><button type="button" class="btn btn-secondary btn-sm" onclick="MoneyGoEngine.quoteOffset += 1; safeRenderApp();">${t("nextQuote")}</button></div><div class="quote-box"><div style="font-size:13px;line-height:1.5;font-weight:600;">“${escapeAttr(quoteText)}”</div><div class="muted" style="font-size:11px;margin-top:6px;">${t("quoteAutoNote")}</div></div></div>
-        <div class="card"><div class="card-title">${t("offerwallTitle")}</div><p class="muted" style="margin-bottom:10px;">${t("offerwallDesc")}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button type="button" class="btn btn-secondary btn-sm" style="width:100%;padding:10px;" onclick="openOfferwall('cpx')">CPX Research</button><button type="button" class="btn btn-secondary btn-sm" style="width:100%;padding:10px;" onclick="openOfferwall('bitlabs')">BitLabs</button></div></div>
+        <div class="card"><div class="card-title">${t("offerwallTitle")}</div><p class="muted" style="margin-bottom:10px;">${t("offerwallDesc")}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button type="button" class="btn btn-secondary btn-sm" style="width:100%;padding:10px;" onclick="openOfferwall('bitlabs')">BitLabs</button><button type="button" class="btn btn-secondary btn-sm" style="width:100%;padding:10px;" onclick="openOfferwall('cpx')">CPX Research</button></div></div>
       `;
       AdsterraLoader.mountBanner("banner300x250Slot", ADSTERRA_BANNER_300X250);
     }
@@ -2356,7 +2444,7 @@
       root.innerHTML = `
         <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;"><div><div class="card-title">👑 Admin Overview</div><div class="muted">Visible only to <strong>${escapeAttr(ADMIN_EMAIL)}</strong></div></div><span class="badge badge-info">${allUsers.length} Users</span></div></div>
         ${quickCheckerCardHtml}
-        <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;"><div class="card-title" style="margin:0;">📊 User Boxes & Category Breakdown</div><button type="button" class="btn btn-secondary btn-sm" onclick="handleRefreshAuditView()">Sync Cloud</button></div><div class="input-group" style="margin-bottom:12px;"><label>Filter Categories Across All User Boxes</label><select onchange="MoneyGoEngine.auditSourceFilter=this.value;safeRenderApp();"><option value="all" ${selectedSource === "all" ? "selected" : ""}>All Categories</option><option value="check_in" ${selectedSource === "check_in" ? "selected" : ""}>📅 Daily Check-In</option><option value="daily_ad" ${selectedSource === "daily_ad" ? "selected" : ""}>📺 Daily Ads</option><option value="survey" ${selectedSource === "survey" ? "selected" : ""}>📝 Surveys</option><option value="task" ${selectedSource === "task" ? "selected" : ""}>⚡ Tasks</option><option value="game" ${selectedSource === "game" ? "selected" : ""}>🎮 Games</option><option value="referral_bonus" ${selectedSource === "referral_bonus" ? "selected" : ""}>🎁 Referral & Signup</option><option value="payout" ${selectedSource === "payout" ? "selected" : ""}>💳 Wallet / Payout</option></select></div>${userBoxesHtml}</div>
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;"><div class="card-title" style="margin:0;">📊 User Boxes & Category Breakdown</div><button type="button" class="btn btn-secondary btn-sm" onclick="handleRefreshAuditView()">Sync Cloud</button></div><div class="input-group" style="margin-bottom:12px;"><label>Filter Categories Across All User Boxes</label><select onchange="MoneyGoEngine.auditSourceFilter=this.value;safeRenderApp();"><option value="all" ${selectedSource === "all" ? "selected" : ""}>All Categories</option><option value="check_in" ${selectedSource === "check_in" ? "selected" : ""}>📅 Daily Check-In</option><option value="daily_ad" ${selectedSource === "daily_ad" ? "selected" : ""}>📺 Daily Ads</option><option value="survey" ${selectedSource === "survey" ? "selected" : ""}>📝 Surveys & Polls</option><option value="task" ${selectedSource === "task" ? "selected" : ""}>⚡ Tasks & Offers</option><option value="game" ${selectedSource === "game" ? "selected" : ""}>🎮 Games</option><option value="referral_bonus" ${selectedSource === "referral_bonus" ? "selected" : ""}>🎁 Referral & Signup</option><option value="payout" ${selectedSource === "payout" ? "selected" : ""}>💳 Wallet / Payout</option></select></div>${userBoxesHtml}</div>
         <div class="card"><div class="card-title">💸 Payout Requests (${allPendingOrRecent.length})</div><p class="muted" style="margin-bottom:10px;">Approve paid requests or Reject to automatically refund coins to the user's ledger.</p>${payoutsHtml}</div>
         <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">☁️ Supabase Wallets Check</div><button type="button" class="btn btn-secondary btn-sm" onclick="handleRefreshRemoteWallets()">Refresh</button></div>${remoteHtml}</div>
       `;
@@ -2399,7 +2487,7 @@ create table if not exists public.payout_requests (
   created_at timestamptz default now()
 );`;
 
-      const adminSettingsCard = adminOnly ? `<div class="card"><div class="card-title">${t("bridgeTitle")}</div><form onsubmit="handleSaveBridge(event)"><div class="input-group"><label>${t("appShareInputLabel")}</label><input class="input" id="appShareUrl" type="url" value="${escapeAttr(cfg.appShareUrl || "")}" placeholder="https://moneygo-app.github.io/moneygo/" /></div><div class="input-group"><label>Supabase Project URL</label><input class="input" id="sbUrl" type="url" value="${escapeAttr(cfg.supabaseUrl || "")}" placeholder="https://xxxx.supabase.co" /></div><div class="input-group"><label>Supabase Anon / Publishable Key</label><input class="input" id="sbKey" type="text" value="${escapeAttr(cfg.supabaseAnonKey || "")}" placeholder="sb_publishable_... or eyJ..." /></div><div class="input-group"><label>Offerwall App ID (CPX / BitLabs)</label><input class="input" id="owAppId" type="text" value="${escapeAttr(cfg.offerwallAppId || "")}" placeholder="Your App ID" /></div><button class="btn btn-primary" type="submit">${t("saveSettingsBtn")}</button></form><div style="margin-top:14px;"><div class="muted"><strong>${t("postbackLabel")}</strong></div><div class="code-box">${escapeAttr(BackendBridge.getPostbackTemplate())}</div></div><div style="margin-top:12px;"><div class="muted"><strong>${t("schemaLabel")}</strong></div><div class="code-box">${escapeAttr(sqlSchema)}</div></div></div>` : "";
+      const adminSettingsCard = adminOnly ? `<div class="card"><div class="card-title">${t("bridgeTitle")}</div><form onsubmit="handleSaveBridge(event)"><div class="input-group"><label>${t("appShareInputLabel")}</label><input class="input" id="appShareUrl" type="url" value="${escapeAttr(cfg.appShareUrl || "")}" placeholder="https://moneygo-app.github.io/moneygo/" /></div><div class="input-group"><label>Supabase Project URL</label><input class="input" id="sbUrl" type="url" value="${escapeAttr(cfg.supabaseUrl || "")}" placeholder="https://xxxx.supabase.co" /></div><div class="input-group"><label>Supabase Anon / Publishable Key</label><input class="input" id="sbKey" type="text" value="${escapeAttr(cfg.supabaseAnonKey || "")}" placeholder="sb_publishable_... or eyJ..." /></div><div class="input-group"><label>Offerwall App ID (BitLabs / CPX)</label><input class="input" id="owAppId" type="text" value="${escapeAttr(cfg.offerwallAppId || "")}" placeholder="Your App ID" /></div><button class="btn btn-primary" type="submit">${t("saveSettingsBtn")}</button></form><div style="margin-top:14px;"><div class="muted"><strong>${t("postbackLabel")}</strong></div><div class="code-box">${escapeAttr(BackendBridge.getPostbackTemplate())}</div></div><div style="margin-top:12px;"><div class="muted"><strong>${t("schemaLabel")}</strong></div><div class="code-box">${escapeAttr(sqlSchema)}</div></div></div>` : "";
 
       root.innerHTML = `
         <div class="card">
