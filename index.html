@@ -659,6 +659,12 @@
       word-break: break-all;
       margin-top: 8px;
     }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
   </style>
 </head>
 <body>
@@ -951,8 +957,8 @@
       }
     };
 
-    const ABOUT_US_HTML = `<h3>ℹ️ ABOUT US — MONEYGO</h3><h4>1. Our Mission & Vision</h4><p>MoneyGo is designed to make everyday digital engagement simple, transparent, and rewarding. We bring together short opinion surveys, quick in-app tasks, daily check-ins, advertisements, micro games, and friend referrals inside a clean mobile-first web experience.</p><h4>2. How Coins & Rewards Work</h4><p>Users earn promotional virtual coins by completing eligible activities across the Earn tab. Under current Platform rules, the reference conversion rate is <strong>100 Coins = ₹1.00</strong>.</p><h4>3. Daily Check-Ins, Ads & Rotating Activities</h4><p><strong>Daily Check-In:</strong> Eligible for up to <strong>7 days</strong> (+10 Coins per valid daily check-in, once per calendar day).<br/><strong>Daily Advertisements:</strong> Limited to a maximum of <strong>3 advertisements per day</strong> (+10 Coins per completed ad, up to +30 Coins daily).</p><h4>4. Payouts & 24-Hour Processing</h4><p>The minimum payout threshold is <strong>5,000 Coins (₹50.00)</strong>. Once submitted and verified, payout requests are processed with a target credit window of <strong>within 24 hours</strong>.</p><h4>5. Support & Contact Information</h4><p>Reach our support team anytime via email at <strong>${SUPPORT_EMAIL}</strong>.</p>`;
-    const TERMS_ONLY_HTML = `<h3>📜 TERMS AND CONDITIONS — MONEYGO</h3><h4>1. Acceptance of Terms & Eligibility</h4><p>By creating an account, signing in, accessing, or using MoneyGo, you agree to be bound by these Terms and Conditions and maintain only one genuine personal account.</p><h4>2. Virtual Coins & Conversion Rate</h4><p>Coins are virtual reward points with a reference conversion rate of <strong>100 Coins = ₹1.00</strong> and a minimum payout threshold of <strong>5,000 Coins (₹50.00)</strong>.</p><h4>3. Fair Play & Anti-Abuse</h4><p>Bots, scripts, emulators, self-referrals, or balance tampering are strictly prohibited and may result in account suspension.</p>`;
+    const ABOUT_US_HTML = `<h3>ℹ️ ABOUT US — MONEYGO</h3><h4>1. Our Mission & Vision</h4><p>MoneyGo is designed to make everyday digital engagement simple, transparent, and rewarding. We bring together short opinion surveys, quick in-app tasks, daily check-ins, advertisements, micro games, and friend referrals inside a clean mobile-first web experience.</p><h4>2. How Coins & Rewards Work</h4><p>Users earn promotional virtual coins by completing eligible activities across the Earn tab. Under current Platform rules, the reference conversion rate is <strong>100 Coins = ₹1.00</strong>.</p><h4>3. Daily Check-Ins, Ads & Rotating Activities</h4><p><strong>Daily Check-In:</strong> Eligible for up to <strong>7 days</strong> (+10 Coins per valid daily check-in, once per calendar day).<br/><strong>Daily Advertisements:</strong> Limited to a maximum of <strong>3 advertisements per day</strong> (+10 Coins per completed ad, up to +30 Coins daily).</p><h4>4. Payouts & 24-Hour Processing</h4><p>The minimum payout threshold is <strong>10,000 Coins (₹100.00)</strong>. Once submitted and verified, payout requests are processed with a target credit window of <strong>within 24 hours</strong>.</p><h4>5. Support & Contact Information</h4><p>Reach our support team anytime via email at <strong>${SUPPORT_EMAIL}</strong>.</p>`;
+    const TERMS_ONLY_HTML = `<h3>📜 TERMS AND CONDITIONS — MONEYGO</h3><h4>1. Acceptance of Terms & Eligibility</h4><p>By creating an account, signing in, accessing, or using MoneyGo, you agree to be bound by these Terms and Conditions and maintain only one genuine personal account.</p><h4>2. Virtual Coins & Conversion Rate</h4><p>Coins are virtual reward points with a reference conversion rate of <strong>100 Coins = ₹1.00</strong> and a minimum payout threshold of <strong>10,000 Coins (₹100.00)</strong>.</p><h4>3. Fair Play & Anti-Abuse</h4><p>Bots, scripts, emulators, self-referrals, or balance tampering are strictly prohibited and may result in account suspension.</p>`;
     const PRIVACY_ONLY_HTML = `<h3>🔒 PRIVACY POLICY — MONEYGO</h3><h4>1. Information We Collect</h4><p>We collect account details (name, mobile number, email, hashed password), wallet/ledger/payout records, and device fingerprint data for security and fraud prevention.</p><h4>2. Storage & Synchronization</h4><p>Data is stored in your browser's local storage and synchronized with Supabase tables (<code>wallets</code>, <code>coin_ledger</code>, <code>payout_requests</code>) when configured.</p>`;
 
     const TRANSLATIONS = {
@@ -960,7 +966,7 @@
         navEarn: "Earn", navWallet: "Wallet", navHistory: "History", navProfile: "Profile", navAdmin: "Admin",
         liveSupabase: "Live Supabase Connected", sandboxMode: "Live Ready Mode",
         login: "Log In", signup: "Sign Up",
-        appSubtitle: "100 Coins = ₹1 • Min Payout ₹50 • 3 Ads/Day • 7d Check-In",
+        appSubtitle: "100 Coins = ₹1 • Min Payout ₹100 • 3 Ads/Day • 7d Check-In",
         signupDescNew: "Signup Bonus: +200 Coins • Referral Bonus: +100 Coins (Total +300 with Refer).",
         signupDescLogin: "Sign in to access your coins, daily ads, referrals, and payouts.",
         fullName: "Full Name", mobileNumber: "Mobile Number", email: "Email Address", password: "Password",
@@ -1008,7 +1014,7 @@
         noLinkYet: "No link set yet. Add below and save.", openDownloadBtn: "Open / Download", shareAppLinkBtn: "Share App Link",
         bridgeTitle: "Supabase, Offerwall & App Link Settings", appShareInputLabel: "App Download / Share URL (Optional)",
         saveSettingsBtn: "Save Connection Settings", postbackLabel: "S2S Postback Callback URL:", schemaLabel: "Supabase SQL Schema (Unchanged):",
-        inviteMsg: (code, linkPart) => `Join MoneyGo and earn coins (100 Coins = ₹1, Min Payout ₹50)! Use my referral code: ${code} to get +100 bonus coins.${linkPart}`,
+        inviteMsg: (code, linkPart) => `Join MoneyGo and earn coins (100 Coins = ₹1, Min Payout ₹100)! Use my referral code: ${code} to get +100 bonus coins.${linkPart}`,
         quotes: ENGLISH_QUOTES
       },
       ml: {
@@ -1155,7 +1161,7 @@
         const item = GAME_POOL.find(x => x.id === id);
         if (!item) return;
         this.clearTimer();
-        this.session = { kind: "game", item, launched: false, remainingSec: item.secondsRequired || 8 };
+        this.session = { kind: "game", item, launched: false, remainingSec: item.secondsRequired || 60 };
         this.renderModal();
       },
       launchGameExternal() {
@@ -1567,7 +1573,7 @@
       signupCaptchaInput: "",
       signupHumanVerified: false,
       quoteOffset: 0,
-      selectedPayoutCoins: 5000,
+      selectedPayoutCoins: 10000,
       remoteWallets: null,
       remoteAuditRows: null,
       auditSourceFilter: "all",
@@ -1862,7 +1868,7 @@
           if (!user) return { ok: false, error: "Please sign in first." };
           const coins = Number(coinsToUse);
           const inr = coins / 100;
-          if (!Number.isFinite(coins) || coins < 5000 || inr < 50) return { ok: false, error: "Minimum withdrawal is 5,000 Coins (₹50)." };
+          if (!Number.isFinite(coins) || coins < 10000 || inr < 100) return { ok: false, error: "Minimum withdrawal is 10,000 Coins (₹100)." };
           if (coins > user.coins) return { ok: false, error: "Insufficient coin balance." };
           if (!destination || destination.trim().length < 4) return { ok: false, error: "Enter valid UPI ID, mobile, or email." };
 
@@ -2084,7 +2090,7 @@
     }
 
     function selectQuickPayout(coins) {
-      const validCoins = Number(coins) || 5000;
+      const validCoins = Number(coins) || 10000;
       MoneyGoEngine.selectedPayoutCoins = validCoins;
       const wdCoinsInput = document.getElementById("wdCoins");
       if (wdCoinsInput) wdCoinsInput.value = String(validCoins);
@@ -2227,7 +2233,7 @@
 
       root.innerHTML = `
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><div><div class="card-title">${t("hiUser")} ${escapeAttr(user.name)}</div><div class="muted">100 Coins = ₹1.00 • ${t("minPayoutShort")} <strong style="color:var(--gold)">₹50</strong> • ${t("referralsLabel")} <strong style="color:var(--accent)">${refCount}</strong></div></div><span class="badge">${t("activeBadge")}</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;"><div><div class="card-title">${t("hiUser")} ${escapeAttr(user.name)}</div><div class="muted">100 Coins = ₹1.00 • ${t("minPayoutShort")} <strong style="color:var(--gold)">₹100</strong> • ${t("referralsLabel")} <strong style="color:var(--accent)">${refCount}</strong></div></div><span class="badge">${t("activeBadge")}</span></div>
           <div class="stat-grid"><div class="stat-box"><div class="muted">${t("coinBalance")}</div><div class="stat-val">🪙 ${user.coins}</div></div><div class="stat-box"><div class="muted">${t("estValue")}</div><div class="stat-val" style="color:var(--accent)">₹${(user.coins / 100).toFixed(2)}</div></div></div>
         </div>
         <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">${t("checkInTitle")}</div><span class="badge badge-info">${t("checkInBadge")}</span></div><p class="muted" style="margin-bottom:10px;">${t("checkInDesc")} <strong>${daysClaimed}/7</strong>.</p>${checkInActionHtml}</div>
@@ -2252,11 +2258,11 @@
     }
 
     function renderWalletTab(root, user) {
-      const selectedCoins = Number(MoneyGoEngine.selectedPayoutCoins) || 5000;
+      const selectedCoins = Number(MoneyGoEngine.selectedPayoutCoins) || 10000;
       const quickButtonsHtml = QUICK_PAYOUT_TIERS.map(tier => `<button type="button" class="quick-payout-btn ${selectedCoins === tier.coins ? "active" : ""}" onclick="selectQuickPayout(${tier.coins})">${escapeAttr(tier.label)}</button>`).join("");
       root.innerHTML = `
         <div class="card"><div class="muted">${t("availBal")}</div><div style="font-size:26px;font-weight:800;color:var(--gold);margin:4px 0;">🪙 ${user.coins} ${t("coinsUnit")}</div><div class="muted">${t("cashEq")} <strong style="color:var(--accent)">₹${(user.coins / 100).toFixed(2)}</strong> ${t("minPayoutRule")}</div><div class="muted" style="margin-top:4px;color:var(--info);">${t("credit24hNote")}</div></div>
-        <div class="card"><div class="card-title">${t("reqPayoutTitle")}</div><form onsubmit="handleWithdrawSubmit(event)"><div class="input-group"><label>${t("payoutMethod")}</label><select id="wdMethod"><option value="UPI (PhonePe / GPay / Paytm)">UPI (PhonePe / GPay / Paytm)</option><option value="Amazon Gift Voucher">Amazon Gift Voucher</option><option value="Flipkart Gift Voucher">Flipkart Gift Voucher</option><option value="Google Play Redeem Code">Google Play Redeem Code</option><option value="PayPal">PayPal</option></select></div><div class="input-group"><label>${t("destLabel")}</label><input class="input" id="wdDest" type="text" required placeholder="name@upi or email@domain.com" /></div><div class="input-group"><label>Quick Payout Options (Min ₹50)</label><div class="quick-payout-grid">${quickButtonsHtml}</div></div><div class="input-group"><label>${t("coinsRedeemLabel")}</label><input class="input" id="wdCoins" type="number" min="5000" step="100" required value="${selectedCoins}" oninput="MoneyGoEngine.selectedPayoutCoins=Number(this.value)||5000;" /></div><button class="btn btn-primary" type="submit">${t("submitPayoutBtn")}</button></form></div>
+        <div class="card"><div class="card-title">${t("reqPayoutTitle")}</div><form onsubmit="handleWithdrawSubmit(event)"><div class="input-group"><label>${t("payoutMethod")}</label><select id="wdMethod"><option value="UPI (PhonePe / GPay / Paytm)">UPI (PhonePe / GPay / Paytm)</option><option value="Amazon Gift Voucher">Amazon Gift Voucher</option><option value="Flipkart Gift Voucher">Flipkart Gift Voucher</option><option value="Google Play Redeem Code">Google Play Redeem Code</option><option value="PayPal">PayPal</option></select></div><div class="input-group"><label>${t("destLabel")}</label><input class="input" id="wdDest" type="text" required placeholder="name@upi or email@domain.com" /></div><div class="input-group"><label>Quick Payout Options (Min ₹100)</label><div class="quick-payout-grid">${quickButtonsHtml}</div></div><div class="input-group"><label>${t("coinsRedeemLabel")}</label><input class="input" id="wdCoins" type="number" min="10000" step="100" required value="${selectedCoins}" oninput="MoneyGoEngine.selectedPayoutCoins=Number(this.value)||10000;" /></div><button class="btn btn-primary" type="submit">${t("submitPayoutBtn")}</button></form></div>
         <div class="card"><div class="card-title">${t("payoutReqsTitle")} (${user.payouts.length})</div>${user.payouts.length === 0 ? `<p class="muted">${t("noPayouts")}</p>` : user.payouts.map(p => `<div class="task-item"><div><div style="font-weight:700;font-size:13px;">₹${escapeAttr(p.inr)} • ${escapeAttr(p.method)}</div><div class="muted">${escapeAttr(p.destination)} • ${escapeAttr(p.time)}</div></div><span class="badge ${p.status === "Rejected" ? "badge-danger" : "badge-info"}">${escapeAttr(p.status)}</span></div>`).join("")}</div>
       `;
     }
@@ -2393,7 +2399,7 @@ create table if not exists public.payout_requests (
   created_at timestamptz default now()
 );`;
 
-      const adminSettingsCard = adminOnly ? `<div class="card"><div class="card-title">${t("bridgeTitle")}</div><form onsubmit="handleSaveBridge(event)"><div class="input-group"><label>${t("appShareInputLabel")}</label><input class="input" id="appShareUrl" type="url" value="${escapeAttr(cfg.appShareUrl || "")}" placeholder="https://adheebksr1.github.io/MoneyGo/" /></div><div class="input-group"><label>Supabase Project URL</label><input class="input" id="sbUrl" type="url" value="${escapeAttr(cfg.supabaseUrl || "")}" placeholder="https://xxxx.supabase.co" /></div><div class="input-group"><label>Supabase Anon / Publishable Key</label><input class="input" id="sbKey" type="text" value="${escapeAttr(cfg.supabaseAnonKey || "")}" placeholder="sb_publishable_... or eyJ..." /></div><div class="input-group"><label>Offerwall App ID (CPX / BitLabs)</label><input class="input" id="owAppId" type="text" value="${escapeAttr(cfg.offerwallAppId || "")}" placeholder="Your App ID" /></div><button class="btn btn-primary" type="submit">${t("saveSettingsBtn")}</button></form><div style="margin-top:14px;"><div class="muted"><strong>${t("postbackLabel")}</strong></div><div class="code-box">${escapeAttr(BackendBridge.getPostbackTemplate())}</div></div><div style="margin-top:12px;"><div class="muted"><strong>${t("schemaLabel")}</strong></div><div class="code-box">${escapeAttr(sqlSchema)}</div></div></div>` : "";
+      const adminSettingsCard = adminOnly ? `<div class="card"><div class="card-title">${t("bridgeTitle")}</div><form onsubmit="handleSaveBridge(event)"><div class="input-group"><label>${t("appShareInputLabel")}</label><input class="input" id="appShareUrl" type="url" value="${escapeAttr(cfg.appShareUrl || "")}" placeholder="https://moneygo-app.github.io/moneygo/" /></div><div class="input-group"><label>Supabase Project URL</label><input class="input" id="sbUrl" type="url" value="${escapeAttr(cfg.supabaseUrl || "")}" placeholder="https://xxxx.supabase.co" /></div><div class="input-group"><label>Supabase Anon / Publishable Key</label><input class="input" id="sbKey" type="text" value="${escapeAttr(cfg.supabaseAnonKey || "")}" placeholder="sb_publishable_... or eyJ..." /></div><div class="input-group"><label>Offerwall App ID (CPX / BitLabs)</label><input class="input" id="owAppId" type="text" value="${escapeAttr(cfg.offerwallAppId || "")}" placeholder="Your App ID" /></div><button class="btn btn-primary" type="submit">${t("saveSettingsBtn")}</button></form><div style="margin-top:14px;"><div class="muted"><strong>${t("postbackLabel")}</strong></div><div class="code-box">${escapeAttr(BackendBridge.getPostbackTemplate())}</div></div><div style="margin-top:12px;"><div class="muted"><strong>${t("schemaLabel")}</strong></div><div class="code-box">${escapeAttr(sqlSchema)}</div></div></div>` : "";
 
       root.innerHTML = `
         <div class="card">
